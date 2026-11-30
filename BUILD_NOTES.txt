@@ -1,0 +1,9 @@
+Project status: Audited and fixed source package (v1.0.1).
+Build via GitHub Actions (.github/workflows/android.yml) or Android Studio with JDK 17 and Android SDK 35.
+
+Key fixes applied in this audit:
+1. GitHub Actions CI: removed duplicate Gradle cache conflict, added non-interactive SDK license acceptance, direct Gradle 8.9 build.
+2. Room DB: set exportSchema = false to prevent KSP schema export warning/error; switched checkbox save to @Update; individual bundled file verification.
+3. Reminders (StudyAlarm): prevented early-fire duplicate notification loops, added app-update & exact-alarm-grant receivers, created notification channel upfront, added pause reminders support.
+4. UI & UX: moved AlertDialogs inside dark MaterialTheme, fixed saved morning time reload, fixed feedback reset on date switch, fixed negative day count for future start dates, made Today/Plan/Settings scrollable, added Prev/Today/Next date controls, added Android 12+ Exact Alarm settings button and modern Android 13+ notification permission launcher, moved all file I/O to Dispatchers.IO.
+5. Android 15 & PdfViewerActivity: added dark XML theme + adaptive vector launcher icon, enabled edge-to-edge in MainActivity, added WindowInsets padding and Bitmap recycling + rotation state saving in PdfViewerActivity.
